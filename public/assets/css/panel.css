@@ -17498,7 +17498,7 @@ body {
   outline: none;
   box-shadow: none;
   border: 1px solid #E5E7E9;
-  padding: 0.6rem 0.8rem;
+  padding: 0.5rem 0.8rem;
   border-radius: 10px;
 }
 .form-control::placeholder {
@@ -17716,20 +17716,6 @@ body {
     width: 100%;
   }
 }
-.navbar .navbar-left .btn-show-sidebar {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 19px;
-  background-color: #FD7702;
-  border-radius: 50%;
-  color: #fff;
-  border: 0;
-  cursor: pointer;
-}
 .navbar .nav-dropdown {
   display: inline-block;
 }
@@ -17738,7 +17724,7 @@ body {
   align-items: center;
   gap: 0.6rem;
   border: 0;
-  background-color: #FD7702;
+  background-color: transparent;
   border-radius: 20px;
   padding: 0.3rem 0.5rem;
 }

@@ -1,10 +1,18 @@
 <?php
 
-
+use App\Http\Controllers\BackgroundController;
 use App\Http\Controllers\SignatureController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EventController;
+
+use App\Http\Controllers\JenisEventController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\PengujiController;
+use App\Http\Controllers\InstansiController;
+
+use App\Http\Controllers\SchemeController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -16,7 +24,7 @@ use App\Http\Controllers\EventController;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-Route::resource('signature',SignatureController::class);
+
 Route::get('/',function(){
     return view('welcome');
 });
@@ -27,6 +35,18 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
     });
 
     Route::resource('/event', EventController::class);
+
+    Route::group(['prefix' => 'master'], function () {
+        Route::resource('signature',SignatureController::class);
+        Route::resource('scheme', SchemeController::class);
+        Route::resource('background', BackgroundController::class);
+        Route::resource('/user', UserController::class);
+        Route::resource('/penguji', PengujiController::class);
+        Route::resource('/instansi', InstansiController::class);
+        Route::resource('/jenis-event', JenisEventController::class);
+    });
+
+
 });
 
 require __DIR__.'/auth.php';
