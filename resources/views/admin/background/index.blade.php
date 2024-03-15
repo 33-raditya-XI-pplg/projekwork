@@ -1,12 +1,9 @@
 @extends('layouts.panel.index')
 @section('content')
-    <div class="container mt-5">
-        <div class="d-flex justify-content-between mb-3">
+    <div class="container mt-4">
+        <div class="d-flex justify-content-end mb-3">
             <div>
-                <h1>Background</h1>
-            </div>
-            <div>
-                <button class="btn btn-primary rounded-4" data-bs-toggle="modal" data-bs-target="#add">+ Tambah</button>
+                <button class="btn btn-primary rounded" data-bs-toggle="modal" data-bs-target="#add">+ Tambah</button>
             </div>
         </div>
 
@@ -133,24 +130,7 @@
                             </form>
                         </div>
                     </div>
-                    <script>
-                        function previewFile() {
-                            const file = document.querySelector('#formFileSm').files[0];
-                            const preview = document.querySelector('#preview');
-
-                            const reader = new FileReader();
-
-                            reader.onloadend = function() {
-                                preview.src = reader.result;
-                            }
-
-                            if (file) {
-                                reader.readAsDataURL(file);
-                            } else {
-                                preview.src = "";
-                            }
-                        }
-                    </script>
+                    {{-- js --}}
                 </div>
                 {{-- end form --}}
 
