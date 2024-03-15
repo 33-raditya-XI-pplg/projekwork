@@ -35,6 +35,7 @@
                     <i class="fas fa-database link-icon"></i>
                     <span>Master Data</span>
                 </a>
+                <div class="card-header mt-2" style="background-color:rgba(244, 244, 244, 1);border-radius:10px;">
                 <div class="sub-menu">
                     <ul class="sub-menu-content">
                         <li class="sub-menu-item {{ Request::segment(3) == 'instansi' ? 'active' : '' }}">
@@ -43,29 +44,30 @@
                         </li>
                         <li class="sub-menu-item {{ Request::segment(3) == 'penguji' ? 'active' : '' }}">
                             <a href="{{ route('penguji.index') }}" class="sub-menu-link"><i class="fa fa-user"></i>
-                                Penguji</a>
+                                <span> Penguji</span></a>
                         </li>
                         <li class="sub-menu-item {{ Request::segment(3) == 'signature' ? 'active' : '' }}">
                             <a href="{{ route('signature.index') }}" class="sub-menu-link"><i
-                                    class="fas fa-pen-alt"></i> Tanda tangan</a>
+                                    class="fas fa-pen-alt"></i><span> Tanda Tangan</span></a>
                         </li>
                         <li class="sub-menu-item {{ Request::segment(3) == 'background' ? 'active' : '' }}">
                             <a href="{{ route('background.index') }}" class="sub-menu-link"><i
-                                    class="fas fa-desktop"></i> Background</a>
+                                    class="fas fa-desktop"></i><span> Background</span></a>
                         </li>
                         <li class="sub-menu-item {{ Request::segment(3) == 'jenis-event' ? 'active' : '' }}">
                             <a href="{{ route('jenis-event.index') }}" class="sub-menu-link"><i
-                                    class="fas fa-bullhorn"></i> Jenis event</a>
+                                    class="fas fa-bullhorn"></i><span> Jenis Event</span></a>
                         </li>
                         <li class="sub-menu-item {{ Request::segment(3) == 'scheme' ? 'active' : '' }}">
                             <a href="{{ route('scheme.index') }}" class="sub-menu-link"><i class="fas fa-retweet"></i>
-                                Skema</a>
+                                <span> Skema</span></a>
                         </li>
                         <li class="sub-menu-item {{ Request::segment(3) == 'user' ? 'active' : '' }}">
                             <a href="{{ route('user.index') }}" class="sub-menu-link"><i class="fas fa-users"></i>
-                                Pengguna</a>
+                                <span> Pengguna</span></a>
                         </li>
                     </ul>
+                </div>
                 </div>
             </li>
             <li class="sidebar-menu-item {{ Request::segment(2) == 'profile' ? 'active' : '' }}">
@@ -86,22 +88,36 @@
 @push('script')
 <script>
     // Fungsi untuk menangani klik tombol sidebar
+    var sidebarState = false; // Menyimpan status sidebar terbuka atau tertutup
+
     document.getElementById("btn-show-sidebar").addEventListener("click", function() {
         // Mengambil semua elemen <span> di dalam sidebar
         var spans = document.querySelectorAll('.sidebar-menu span');
         var logo = document.getElementById('logo');
         var sidebar = document.getElementById('panel-sidebar');
         var button = document.getElementById('btn-show-sidebar');
-        var breadcrumb = document.getElementById('breadcrumb');
 
-        // Melooping semua elemen <span> dan menghapus teksnya
-        spans.forEach(function(span) {
-            span.textContent = ''; // Menghilangkan teks
-            logo.style.visibility = 'hidden';
-            sidebar.style.maxWidth = '90px';
-            button.style.left = '50%';
-            breadcrumb.style.display = 'none';
-        });
+        // Jika sidebar sedang terbuka
+        if (sidebarState) {
+            // Melooping semua elemen <span> dan mengembalikan teksnya
+            spans.forEach(function(span) {
+                span.style.display = ''; // Mengembalikan teks
+            });
+            logo.style.visibility = 'visible'; // Menampilkan kembali logo
+            sidebar.style.maxWidth = '260px'; // Mengembalikan lebar sidebar ke kondisi semula
+            button.style.left = '85%'; // Mengembalikan posisi tombol
+            sidebarState = false; // Menandakan sidebar kembali tertutup
+        } else { // Jika sidebar sedang tertutup
+            // Melooping semua elemen <span> dan menghapus teksnya
+            spans.forEach(function(span) {
+                span.style.display = 'none'; // Menghilangkan teks
+            });
+            logo.style.visibility = 'hidden'; // Menyembunyikan logo
+            sidebar.style.maxWidth = '90px'; // Mengubah lebar sidebar
+            button.style.left = '50%'; // Mengubah posisi tombol
+            sidebarState = true; // Menandakan sidebar sedang terbuka
+        }
     });
 </script>
+
 @endpush
