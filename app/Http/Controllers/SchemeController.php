@@ -13,7 +13,7 @@ class SchemeController extends Controller
     public function index()
     {
         confirmDelete('Hapus TTD', 'Apakah kamu yakin untuk menghapus?');
-        return view('admin.scheme.index');
+        return view('admin.skema.index');
     }
 
     /**
@@ -21,7 +21,7 @@ class SchemeController extends Controller
      */
     public function create()
     {
-        return view('admin.scheme.create');
+        return view('admin.skema.create');
     }
 
     /**

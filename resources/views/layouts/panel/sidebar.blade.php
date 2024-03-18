@@ -18,8 +18,8 @@
                     <span>Event</span>
                 </a>
             </li>
-            <li class="sidebar-menu-item {{ Request::segment(2) == 'profile' ? 'active' : '' }}">
-                <a href="" class="item-link">
+            <li class="sidebar-menu-item {{ Request::segment(2) == 'penilaian' ? 'active' : '' }}">
+                <a href="{{route('penilaian.index')}}" class="item-link">
                     <i class="fas fa-tasks link-icon"></i>
                     <span>Penilaian</span>
                 </a>
@@ -35,7 +35,7 @@
                     <i class="fas fa-database link-icon"></i>
                     <span>Master Data</span>
                 </a>
-                <div class="card-header mt-2" style="background-color:rgba(244, 244, 244, 1);border-radius:10px;">
+                <div class="card-header mt-3" style="background-color:rgba(244, 244, 244, 1);border-radius:10px;">
                 <div class="sub-menu">
                     <ul class="sub-menu-content">
                         <li class="sub-menu-item {{ Request::segment(3) == 'instansi' ? 'active' : '' }}">
@@ -46,8 +46,8 @@
                             <a href="{{ route('penguji.index') }}" class="sub-menu-link"><i class="fa fa-user"></i>
                                 <span> Penguji</span></a>
                         </li>
-                        <li class="sub-menu-item {{ Request::segment(3) == 'signature' ? 'active' : '' }}">
-                            <a href="{{ route('signature.index') }}" class="sub-menu-link"><i
+                        <li class="sub-menu-item {{ Request::segment(3) == 'tandatangan' ? 'active' : '' }}">
+                            <a href="{{ route('tandatangan.index') }}" class="sub-menu-link"><i
                                     class="fas fa-pen-alt"></i><span> Tanda Tangan</span></a>
                         </li>
                         <li class="sub-menu-item {{ Request::segment(3) == 'background' ? 'active' : '' }}">
@@ -58,8 +58,8 @@
                             <a href="{{ route('jenis-event.index') }}" class="sub-menu-link"><i
                                     class="fas fa-bullhorn"></i><span> Jenis Event</span></a>
                         </li>
-                        <li class="sub-menu-item {{ Request::segment(3) == 'scheme' ? 'active' : '' }}">
-                            <a href="{{ route('scheme.index') }}" class="sub-menu-link"><i class="fas fa-retweet"></i>
+                        <li class="sub-menu-item {{ Request::segment(3) == 'skema' ? 'active' : '' }}">
+                            <a href="{{ route('skema.index') }}" class="sub-menu-link"><i class="fas fa-retweet"></i>
                                 <span> Skema</span></a>
                         </li>
                         <li class="sub-menu-item {{ Request::segment(3) == 'user' ? 'active' : '' }}">
@@ -77,9 +77,11 @@
                 </a>
             </li>
         </ul>
-        <div class="triangle"></div>
-        <div class="triangles"></div>
-        <div class="footer">
+        <div id="segitiga">
+            <span class="triangle d-block"></span>
+        <span class="triangles d-block"></span>
+        </div>
+        <div id="footer" class="footer">
             <h6><i class="far fa-copyright"></i> 2024 Mascitra Konsultan IT</h6>
         </div>
     </div>
@@ -96,6 +98,8 @@
         var logo = document.getElementById('logo');
         var sidebar = document.getElementById('panel-sidebar');
         var button = document.getElementById('btn-show-sidebar');
+        var triangle = document.getElementById('segitiga');
+        var footer = document.getElementById('footer');
 
         // Jika sidebar sedang terbuka
         if (sidebarState) {
@@ -106,6 +110,8 @@
             logo.style.visibility = 'visible'; // Menampilkan kembali logo
             sidebar.style.maxWidth = '260px'; // Mengembalikan lebar sidebar ke kondisi semula
             button.style.left = '85%'; // Mengembalikan posisi tombol
+            triangle.style.display = '';
+            footer.style.display = '';
             sidebarState = false; // Menandakan sidebar kembali tertutup
         } else { // Jika sidebar sedang tertutup
             // Melooping semua elemen <span> dan menghapus teksnya
@@ -115,6 +121,8 @@
             logo.style.visibility = 'hidden'; // Menyembunyikan logo
             sidebar.style.maxWidth = '90px'; // Mengubah lebar sidebar
             button.style.left = '50%'; // Mengubah posisi tombol
+            triangle.style.display = 'none';
+            footer.style.display = 'none';
             sidebarState = true; // Menandakan sidebar sedang terbuka
         }
     });
