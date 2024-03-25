@@ -66,12 +66,16 @@
                             <a href="{{ route('user.index') }}" class="sub-menu-link"><i class="fas fa-users"></i>
                                 <span> Pengguna</span></a>
                         </li>
+                        <li class="sub-menu-item {{ Request::segment(3) == 'tempat' ? 'active' : '' }}">
+                            <a href="{{ route('tempat.index') }}" class="sub-menu-link"><i class="fas fa-house-user"></i>
+                                <span> Tempat</span></a>
+                        </li>
                     </ul>
                 </div>
                 </div>
             </li>
             <li class="sidebar-menu-item {{ Request::segment(2) == 'profile' ? 'active' : '' }}">
-                <a href="" class="item-link">
+                <a href="{{ route('profile.index') }}" class="item-link">
                     <i class="fa fa-user link-icon"></i>
                     <span>Profile</span>
                 </a>

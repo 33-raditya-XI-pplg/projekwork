@@ -16,12 +16,11 @@ return new class extends Migration
             $table->string('nama_bg');
 
             $table->enum('orientasi_bg', ['potrait', 'landscape']);
-            $table->boolean('has_lampiran')->default(false);
             $table->string('path_bg');
             $table->text('rincian_bg')->nullable();
 
-            $table->integer('created_by');
-            $table->integer('updated_by');
+            $table->integer('created_by')->nullable(); 
+            $table->integer('updated_by')->nullable(); 
             $table->timestamps();
         });
     }

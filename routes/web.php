@@ -14,6 +14,7 @@ use App\Http\Controllers\BackgroundController;
 use App\Http\Controllers\JenisEventController;
 use App\Http\Controllers\PenilaianController;
 use App\Http\Controllers\SertifikatController;
+use App\Http\Controllers\TempatController;
 
 
 /*
@@ -28,12 +29,12 @@ use App\Http\Controllers\SertifikatController;
 */
 
 Route::get('/',function(){
-    return view('welcome');
+    return redirect('/login');
 });
 
-Route::get('/',function(){
-    return view('auth/login');
-});
+// Route::get('/',function(){
+//     return view('auth/login');
+// })->middleware('auth');
 
 Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
     Route::get('/dashboard', function() {
@@ -51,8 +52,10 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
         Route::resource('/penguji', PengujiController::class);
         Route::resource('/instansi', InstansiController::class);
         Route::resource('/jenis-event', JenisEventController::class);
+        Route::resource('/tempat', TempatController::class);
     });
     Route::resource('sertifikat', SertifikatController::class);
+    Route::resource('profile', ProfileController::class);
 
 
 });
