@@ -2,7 +2,7 @@
     <div class="sidebar-brand justify-content-center">
         <img id="logo" src="{{ asset('assets/img/logo.png') }}" alt="0">
 
-        <button id="btn-show-sidebar" data-toggle="sidebar"><i class="fa fa-bars text-primary" ></i></button>
+        <button id="btn-show-sidebar" data-toggle="sidebar"><i class="fa fa-bars text-secondary " ></i></button>
     </div>
     <div class="sidebar-menu-content">
         <ul class="sidebar-menu">
@@ -69,6 +69,10 @@
                         <li class="sub-menu-item {{ Request::segment(3) == 'tempat' ? 'active' : '' }}">
                             <a href="{{ route('tempat.index') }}" class="sub-menu-link"><i class="fas fa-house-user"></i>
                                 <span> Tempat</span></a>
+                        </li>
+                        <li class="sub-menu-item {{ Request::segment(3) == 'rentang-nilai' ? 'active' : '' }}">
+                            <a href="{{ route('rentang-nilai.index') }}" class="sub-menu-link"><i class="fa-solid fa-bezier-curve"></i>
+                                <span> Rentang Nilai</span></a>
                         </li>
                     </ul>
                 </div>

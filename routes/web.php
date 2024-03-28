@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\EventController;
-use App\Http\Controllers\SchemeController;
+use App\Http\Controllers\SkemaController;
 use App\Http\Controllers\PengujiController;
 
 use App\Http\Controllers\ProfileController;
@@ -15,7 +15,7 @@ use App\Http\Controllers\JenisEventController;
 use App\Http\Controllers\PenilaianController;
 use App\Http\Controllers\SertifikatController;
 use App\Http\Controllers\TempatController;
-
+use App\Http\Controllers\RentangNilaiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -39,20 +39,21 @@ Route::get('/',function(){
 Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
     Route::get('/dashboard', function() {
         return view('admin.dashboard');
-    });
+    })->name('dashboard');
 
     Route::resource('/event', EventController::class);
     Route::resource('penilaian',PenilaianController::class);
 
     Route::group(['prefix' => 'master'], function () {
         Route::resource('tandatangan',SignatureController::class);
-        Route::resource('skema', SchemeController::class);
+        Route::resource('skema', SkemaController::class);
         Route::resource('background', BackgroundController::class);
         Route::resource('/user', UserController::class);
         Route::resource('/penguji', PengujiController::class);
         Route::resource('/instansi', InstansiController::class);
         Route::resource('/jenis-event', JenisEventController::class);
         Route::resource('/tempat', TempatController::class);
+        Route::resource('/rentang-nilai', RentangNilaiController::class);
     });
     Route::resource('sertifikat', SertifikatController::class);
     Route::resource('profile', ProfileController::class);
