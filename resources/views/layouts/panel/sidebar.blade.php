@@ -13,23 +13,26 @@
                 </a>
             </li>
             <li class="sidebar-menu-item devider {{ Request::segment(2) == 'event' ? 'active' : '' }}">
-                <a hrefx="{{ route('event.index') }}" class="item-link">
+                <a href="{{ route('event.index') }}" class="item-link">
                     <i class="fas fa-bullhorn link-icon"></i>
                     <span>Event</span>
                 </a>
             </li>
+            @if(Auth::user()->level == 'Admin')
             <li class="sidebar-menu-item devider {{ Request::segment(2) == 'penilaian' ? 'active' : '' }}">
                 <a href="{{route('penilaian.index')}}" class="item-link">
                     <i class="fas fa-tasks link-icon"></i>
                     <span>Penilaian</span>
                 </a>
             </li>
-            <li class="sidebar-menu-item devider {{ Request::segment(2) == 'sertifikat' ? 'active' : '' }}">
+            @endif
+            <li class="sidebar-menu-item devider {{ Request::segment(2) == 'sertifikat' ? 'active' : '' }} position-relative">
                 <a href="{{route('sertifikat.index')}}" class="item-link">
                     <i class="fas fa-award link-icon"></i>
                     <span>Sertifikat</span>
                 </a>
             </li>
+            @if(Auth::user()->level == 'Admin')
             <li class="sidebar-menu-item devider {{ Request::segment(2) == 'master' ? 'active' : '' }}">
                 <a href="" class="item-link">
                     <i class="fas fa-database link-icon"></i>
@@ -38,22 +41,15 @@
                 <div class="card-header mt-3" style="background-color:rgba(244, 244, 244, 1);border-radius:10px;">
                 <div class="sub-menu">
                     <ul class="sub-menu-content">
-                        <li class="sub-menu-item {{ Request::segment(3) == 'instansi' ? 'active' : '' }}">
-                            <a href="{{ route('instansi.index') }}" class="sub-menu-link"><i
-                                    class="far fa-building"></i><span> Instansi</span></a>
-                        </li>
+                        <small class="text-muted">USER</small>
                         <li class="sub-menu-item {{ Request::segment(3) == 'penguji' ? 'active' : '' }}">
                             <a href="{{ route('penguji.index') }}" class="sub-menu-link"><i class="fa fa-user"></i>
                                 <span> Penguji</span></a>
+                        <li class="sub-menu-item {{ Request::segment(3) == 'user' ? 'active' : '' }}">
+                            <a href="{{ route('user.index') }}" class="sub-menu-link"><i class="fas fa-users"></i>
+                                <span> Pengguna</span></a>
                         </li>
-                        <li class="sub-menu-item {{ Request::segment(3) == 'tandatangan' ? 'active' : '' }}">
-                            <a href="{{ route('tandatangan.index') }}" class="sub-menu-link"><i
-                                    class="fas fa-pen-alt"></i><span> Tanda Tangan</span></a>
-                        </li>
-                        <li class="sub-menu-item {{ Request::segment(3) == 'background' ? 'active' : '' }}">
-                            <a href="{{ route('background.index') }}" class="sub-menu-link"><i
-                                    class="fas fa-desktop"></i><span> Background</span></a>
-                        </li>
+                        <small class="text-muted">SKEMA</small>
                         <li class="sub-menu-item {{ Request::segment(3) == 'jenis-event' ? 'active' : '' }}">
                             <a href="{{ route('jenis-event.index') }}" class="sub-menu-link"><i
                                     class="fas fa-bullhorn"></i><span> Jenis Event</span></a>
@@ -62,22 +58,34 @@
                             <a href="{{ route('skema.index') }}" class="sub-menu-link"><i class="fas fa-retweet"></i>
                                 <span> Skema</span></a>
                         </li>
-                        <li class="sub-menu-item {{ Request::segment(3) == 'user' ? 'active' : '' }}">
-                            <a href="{{ route('user.index') }}" class="sub-menu-link"><i class="fas fa-users"></i>
-                                <span> Pengguna</span></a>
+                        <small class="text-muted">DATA</small>
+                        <li class="sub-menu-item {{ Request::segment(3) == 'tandatangan' ? 'active' : '' }}">
+                            <a href="{{ route('tandatangan.index') }}" class="sub-menu-link"><i
+                                    class="fas fa-pen-alt"></i><span> Tanda Tangan</span></a>
                         </li>
-                        <li class="sub-menu-item {{ Request::segment(3) == 'tempat' ? 'active' : '' }}">
-                            <a href="{{ route('tempat.index') }}" class="sub-menu-link"><i class="fas fa-house-user"></i>
-                                <span> Tempat</span></a>
+                        <li class="sub-menu-item {{ Request::segment(3) == 'background' ? 'active' : '' }}">
+                            <a href="{{ route('background.index') }}" class="sub-menu-link"><i
+                                    class="fas fa-desktop"></i><span> Background</span></a>
                         </li>
                         <li class="sub-menu-item {{ Request::segment(3) == 'rentang-nilai' ? 'active' : '' }}">
                             <a href="{{ route('rentang-nilai.index') }}" class="sub-menu-link"><i class="fa-solid fa-bezier-curve"></i>
                                 <span> Rentang Nilai</span></a>
                         </li>
+                        <small class="text-muted">TUK</small>
+                        <li class="sub-menu-item {{ Request::segment(3) == 'instansi' ? 'active' : '' }}">
+                            <a href="{{ route('instansi.index') }}" class="sub-menu-link"><i
+                                    class="far fa-building"></i><span> Instansi</span></a>
+                        </li>
+                        <li class="sub-menu-item {{ Request::segment(3) == 'tempat' ? 'active' : '' }}">
+                            <a href="{{ route('tempat.index') }}" class="sub-menu-link"><i class="fas fa-house-user"></i>
+                                <span> Tempat</span></a>
+                        </li>
+
                     </ul>
                 </div>
                 </div>
             </li>
+            @endif
             <li class="sidebar-menu-item devider {{ Request::segment(2) == 'profile' ? 'active' : '' }}">
                 <a href="{{ route('profile.index') }}" class="item-link">
                     <i class="fa fa-user link-icon"></i>
@@ -85,6 +93,12 @@
                 </a>
             </li>
         </ul>
+        @if(Auth::user()->level == 'Pengguna')
+        <div class="level" style="margin-top:165px"></div>
+        @endif
+        @if(Auth::user()->level == 'Penguji')
+        <div class="level" style="margin-top:165px"></div>
+        @endif
         <div id="segitiga" class="segitiga">
             <span class="triangle d-block"></span>
             <span class="triangles d-block"></span>
@@ -101,14 +115,17 @@
 <script>
         var sidebarState = false; // Menyimpan status sidebar terbuka atau tertutup
         $(document).on('click', '#btn-show-sidebar', function() {
+            var windowWidth = $(window).width();
             var sidebar = $('#panel-sidebar');
-            // Jika sidebar sedang terbuka
-            if (sidebarState) {
-                sidebar.removeClass('coll');
-                sidebarState = false; // Menandakan sidebar kembali tertutup
-            } else { // Jika sidebar sedang tertutup
-                sidebar.addClass('coll');
-                sidebarState = true; // Menandakan sidebar sedang terbuka
+            if (windowWidth > 576) {
+                // Jika sidebar sedang terbuka
+                if (sidebarState) {
+                    sidebar.removeClass('coll');
+                    sidebarState = false; // Menandakan sidebar kembali tertutup
+                } else { // Jika sidebar sedang tertutup
+                    sidebar.addClass('coll');
+                    sidebarState = true; // Menandakan sidebar sedang terbuka
+                }
             }
         });
     </script>
