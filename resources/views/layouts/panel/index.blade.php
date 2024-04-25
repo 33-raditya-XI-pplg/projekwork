@@ -5,13 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
     <title>@yield('title', 'Beranda')</title>
+
+    <!-- CSRF-Token -- Ajax Request -- Post -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <meta name="title" content="@yield('title', 'Beranda')">
     <meta name="description" content="@yield('meta.description', config('variable.DESCRIPTION'))">
     <meta name="author" content="@yield('meta.author', config('variable.AUTHOR'))">
     <meta name="keywords" content="@yield('meta.keywords', config('variable.KEYWORDS'))">
     <meta name="robots" content="index, follow">
-
+    
     <link rel="icon" href="{{ asset('assets/img/icon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/img/icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +30,7 @@
         href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
     <link rel="stylesheet" href="{{ asset('vendor/simditor/styles/simditor.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/panel.css?v=1.1') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/chosen.css') }}">
     <link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap-switch-button@1.1.0/css/bootstrap-switch-button.min.css"
         rel="stylesheet">
     @stack('style')
@@ -84,6 +90,7 @@
     <script src="{{ asset('') }}vendor/simditor/site/assets/scripts/uploader.js"></script>
     <script src="{{ asset('') }}vendor/simditor/lib/simditor.js"></script>
     {{-- <script src="{{ asset('assets/js/main.js') }}"></script> --}}
+    <script src="{{ asset('assets/js/chosen.jquery.js') }}"></script>
     <script src="{{ asset('assets/js/panel.js') }}"></script>
     <script>
         var button = document.getElementById('add')

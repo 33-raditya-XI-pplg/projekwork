@@ -14,7 +14,8 @@ class Event extends Model
 
     public function eventEvent_Skema() // PK One-to-Many dengan tb_event_skema
     {
-        return $this->hasMany(Event_Skema::class, 'event_skema_id', 'id_event_skema');
+        // return $this->hasMany(Event_Skema::class, 'event_skema_id', 'id_event_skema');
+        return $this->hasMany(Event_Skema::class, 'event_id');
     }
     public function eventInstansi() // FK Many-to-One dengan tb_instansi
     {
@@ -27,5 +28,9 @@ class Event extends Model
     public function eventJenis_Event() // FK Many-to-One dengan tb_jenis_event
     {
         return $this->belongsTo(Jenis_Event::class, 'jenis_event_id', 'id_jenis_event');
+    }
+
+    public function skema() {
+        return $this->belongsToMany(Event_Skema::class, 'tb_event_skema', 'event_id', 'skema_id');
     }
 }

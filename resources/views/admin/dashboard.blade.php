@@ -1,7 +1,6 @@
 @extends('layouts.panel.index')
 @section('title', 'Dashboard')
 @section('content')
-
     <div class="container">
         <div class="card bg-primary-gradient text-white rounded-3 shadow-lg" style="height: 7rem;">
             <div class="card-body d-flex align-items-center justify-content-between mx-3">
@@ -94,5 +93,4 @@
         </div>
 
     </div>
-
 @endsection
