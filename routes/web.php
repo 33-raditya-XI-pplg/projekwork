@@ -25,7 +25,9 @@ use App\Http\Controllers\User\SertifikatUsersController;
 use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\RincianController;
 use App\Http\Controllers\User\RincianNilaiController;
+use App\Http\Controllers\User\RincianSertifikasiController;
 use App\Http\Controllers\User\RincianSertifikatController;
+use App\Http\Controllers\User\SertifikasiUsersController;
 
 /*
 |--------------------------------------------------------------------------
@@ -39,10 +41,10 @@ Route::group(['prefix' => 'user', 'middleware' => 'auth'], function(){
     Route::resource('dashboard',DashboardController::class);
     Route::resource('nilai',NilaiController::class);
     Route::resource('event-user',EventUsersController::class);
-    Route::resource('sertifikat-user',SertifikatUsersController::class);
-    Route::get('cetak-sertifikat',[SertifikatUsersController::class,'cetak'])->name('cetak-sertifikat.cetak');
+    Route::resource('sertifikasi-user',SertifikasiUsersController::class);
+    Route::get('cetak-sertifikasi',[SertifikasiUsersController::class,'cetak'])->name('cetak-sertifikasi.cetak');
     Route::resource('rincian-user',RincianController::class);
-    Route::resource('rincian-sertifikat',RincianSertifikatController::class);
+    Route::resource('rincian-sertifikasi',RincianSertifikasiController::class);
 });
 
 Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
@@ -75,7 +77,11 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
         Route::resource('/rentang-nilai', RentangNilaiController::class);
     });
     Route::resource('sertifikat', SertifikatController::class);
-    Route::resource('profile', ProfileController::class);
+    Route::resource('profile', ProfileController::class)->except(['edit', 'show']);
+    Route::get('profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+
+    // jquery
+    Route::get('/peserta/instansi/{instansi}/event-skema/{skema}', [EventSkemaController::class, 'search'])->name('getPeserta');
 
 });
 
@@ -83,8 +89,11 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
 Route::get('penilaian/fetchEventData/{id}', [PenilaianController::class, 'fetchEventData']);
 Route::get('penilaian/fetchSkemaData/{id}', [PenilaianController::class, 'fetchSkemaData']);
 Route::get('penilaian/fetchPesertaData/{id}', [PenilaianController::class, 'fetchPesertaData']);
-Route::post('penilaian/storeNilaiData', [PenilaianController::class, 'storeNilaiData']);
+Route::get('penilaian/fetchNilaiData/{id}', [PenilaianController::class, 'fetchNilaiData']);
+Route::get('penilaian/fetchInisialData', [PenilaianController::class, 'fetchInisialData']);
 
-Route::get('/mencoba/{id}', [EventSkemaController::class, 'search'])->name('getPeserta');
+Route::post('penilaian/storeNilaiData', [PenilaianController::class, 'storeNilaiData']);
+Route::delete('penilaian/destroyNilaiData/{id}', [PenilaianController::class, 'destroyNilaiData']);
+
 
 require __DIR__.'/auth.php';
