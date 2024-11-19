@@ -12,6 +12,18 @@ class Authenticate extends Middleware
      */
     protected function redirectTo(Request $request): ?string
     {
+        if ($this->isPassportRoute($request)) {
+            $params = $request->only(['client_id', 'redirect_uri', 'authentication_uri', 'scope', 'state', 'response_type']);
+            $params = http_build_query($params);
+
+            return route('sso-login').'?'.$params;
+        }
+
         return $request->expectsJson() ? null : route('login');
+    }
+
+    protected function isPassportRoute(Request $request)
+    {
+        return $request->route() && strpos($request->route()->getName(), 'passport.') === 0;
     }
 }

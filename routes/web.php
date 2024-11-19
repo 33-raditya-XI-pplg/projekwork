@@ -2,38 +2,59 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\TempatController;
-use App\Http\Controllers\InstansiController;
-use App\Http\Controllers\RentangNilaiController;
-use App\Http\Controllers\SkemaController;
-use App\Http\Controllers\BackgroundController;
-use App\Http\Controllers\JenisEventController;
-
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\SertifikatController;
 use App\Http\Controllers\EventController;
-
+use App\Http\Controllers\SkemaController;
+use App\Http\Controllers\TempatController;
 use App\Http\Controllers\PengujiController;
+use App\Http\Controllers\ProfileController;
+
+use App\Http\Controllers\InstansiController;
 use App\Http\Controllers\PenilaianController;
 use App\Http\Controllers\SignatureController;
-use App\Http\Controllers\EventSkemaController;
+use App\Http\Controllers\BackgroundController;
 
+use App\Http\Controllers\EventSkemaController;
+use App\Http\Controllers\JenisEventController;
+use App\Http\Controllers\SertifikatController;
 use App\Http\Controllers\User\NilaiController;
-use App\Http\Controllers\User\EventUsersController;
-use App\Http\Controllers\User\SertifikatUsersController;
-use App\Http\Controllers\User\DashboardController;
+
+use App\Http\Controllers\RentangNilaiController;
 use App\Http\Controllers\User\RincianController;
+use App\Http\Controllers\User\DashboardController;
+use App\Http\Controllers\User\EventUsersController;
 use App\Http\Controllers\User\RincianNilaiController;
-use App\Http\Controllers\User\RincianSertifikasiController;
-use App\Http\Controllers\User\RincianSertifikatController;
+use App\Http\Controllers\ClientRegistrationController;
+use Laravel\Passport\Http\Controllers\ClientController;
+use App\Http\Controllers\User\SertifikatUsersController;
 use App\Http\Controllers\User\SertifikasiUsersController;
+use App\Http\Controllers\User\RincianSertifikatController;
+use App\Http\Controllers\User\RincianSertifikasiController;
+use Laravel\Passport\Http\Controllers\AccessTokenController;
+use Laravel\Passport\Http\Controllers\AuthorizationController;
+use Laravel\Passport\Http\Controllers\TransientTokenController;
+use Laravel\Passport\Http\Controllers\DenyAuthorizationController;
+use Laravel\Passport\Http\Controllers\PersonalAccessTokenController;
+use Laravel\Passport\Http\Controllers\ApproveAuthorizationController;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 */
+
+Route::group([
+    'as' => 'passport.',
+    'prefix' => config('passport.path', 'oauth'),
+    'namespace' => '\Laravel\Passport\Http\Controllers',
+], function () {
+
+    Route::get('/authorize', [
+        'uses' => 'AuthorizationController@authorize',
+        'as' => 'authorizations.authorize',
+        'middleware' => 'auth',
+    ]);
+});
 
 Route::get('/',fn() => redirect('/login'));
 
@@ -48,6 +69,12 @@ Route::group(['prefix' => 'user', 'middleware' => 'auth'], function(){
 });
 
 Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
+    //---------------------------- CRUD SSO Client -------------------------------------------------//
+    Route::get('/sso-client', [ClientRegistrationController::class, 'index'])->name('sso-client.index');
+    Route::post('/sso-client', [ClientRegistrationController::class, 'store'])->name('sso-client.store');
+    Route::delete('/sso-client/{id}', [ClientRegistrationController::class, 'destroy'])->name('sso-client.destroy');
+    //---------------------------- END CRUD SSO Client ---------------------------------------------//
+
     Route::get('/dashboard',fn() => view('admin.dashboard'))->name('dashboard');
 
     Route::resource('/event', EventController::class);

@@ -38,7 +38,7 @@
                                     placeholder="Password" aria-label="Password" aria-describedby="basic-addon2">
                                 <span class="input-group-text bg-transparent"><i class="fa-regular fa-eye-slash"
                                         id="toggle-pw" style="cursor: pointer;"></i></span>
-                                
+
                             </div>
                             <x-input-error :messages="$errors->get('password')" class="mt-2 text-danger" />
                         </div>
