@@ -98,12 +98,12 @@
                 </div>
                 </div>
             </li>
-            <li class="sidebar-menu-item devider {{ Request::segment(2) == 'sso-client' ? 'active' : '' }} position-relative">
+            {{-- <li class="sidebar-menu-item devider {{ Request::segment(2) == 'sso-client' ? 'active' : '' }} position-relative">
                 <a href="{{route('sso-client.index')}}" class="item-link">
                     <i class="fas fa-users-line link-icon"></i>
                     <span>SSO Client</span>
                 </a>
-            </li>
+            </li> --}}
             @endif
             <li class="sidebar-menu-item devider {{ Request::segment(2) == 'profile' ? 'active' : '' }}">
                 <a href="{{ route('profile.index') }}" class="item-link">

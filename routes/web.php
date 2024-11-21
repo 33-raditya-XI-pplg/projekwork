@@ -1,30 +1,33 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\SkemaController;
 use App\Http\Controllers\TempatController;
 use App\Http\Controllers\PengujiController;
-use App\Http\Controllers\ProfileController;
 
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InstansiController;
 use App\Http\Controllers\PenilaianController;
 use App\Http\Controllers\SignatureController;
-use App\Http\Controllers\BackgroundController;
 
+use League\OAuth2\Server\AuthorizationServer;
+use App\Http\Controllers\BackgroundController;
 use App\Http\Controllers\EventSkemaController;
 use App\Http\Controllers\JenisEventController;
+
 use App\Http\Controllers\SertifikatController;
 use App\Http\Controllers\User\NilaiController;
-
 use App\Http\Controllers\RentangNilaiController;
 use App\Http\Controllers\User\RincianController;
 use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\EventUsersController;
 use App\Http\Controllers\User\RincianNilaiController;
 use App\Http\Controllers\ClientRegistrationController;
+use App\Http\Controllers\CustomAuthorizationController;
 use Laravel\Passport\Http\Controllers\ClientController;
 use App\Http\Controllers\User\SertifikatUsersController;
 use App\Http\Controllers\User\SertifikasiUsersController;
@@ -46,11 +49,11 @@ use Laravel\Passport\Http\Controllers\ApproveAuthorizationController;
 Route::group([
     'as' => 'passport.',
     'prefix' => config('passport.path', 'oauth'),
-    'namespace' => '\Laravel\Passport\Http\Controllers',
+    'namespace' => 'App\Http\Controllers',
 ], function () {
 
     Route::get('/authorize', [
-        'uses' => 'AuthorizationController@authorize',
+        'uses' => 'CustomAuthorizationController@authorize',
         'as' => 'authorizations.authorize',
         'middleware' => 'auth',
     ]);
